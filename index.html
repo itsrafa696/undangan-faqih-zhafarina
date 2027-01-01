@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aulia & Zhafarina — Wedding Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --cream: #f7f0e5;
+  --terracotta: #a65f46;
+  --olive: #657052;
+  --brown: #493b30;
+  --mustard: #c69b50;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background:
+    radial-gradient(ellipse at top, #e8d7bc, transparent 65%),
+    var(--cream);
+}
+
+.ornament {
+  color: var(--olive);
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  font-size: clamp(42px, 9vw, 70px);
+  color: var(--terracotta);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.cover p {
+  line-height: 1.8;
+}
+
+button, .map-button {
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+section {
+  padding: 75px 22px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.section-label {
+  color: var(--olive);
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 35px;
+  color: var(--terracotta);
+}
+
+.divider {
+  color: var(--mustard);
+  font-size: 25px;
+  margin: 20px;
+}
+
+.names {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  line-height: 1.7;
+}
+
+.card {
+  background: #fffaf2;
+  padding: 28px 20px;
+  border-radius: 18px;
+  margin: 18px 0;
+  border: 1px solid #e6d7c3;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.time {
+  background: #e8ddc9;
+  padding: 15px;
+  border-radius: 12px;
+  min-width: 70px;
+}
+
+.time strong {
+  display: block;
+  font-size: 24px;
+  color: var(--terracotta);
+}
+
+.time span {
+  font-size: 11px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.photo {
+  background: #e8ddc9;
+  min-height: 160px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #81745f;
+  font-size: 13px;
+}
+
+footer {
+  padding: 45px 20px;
+  background: #e8ddc9;
+  line-height: 1.8;
+}
+
+#invitation {
+  display: none;
+}
+
+#musicControl {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  z-index: 5;
+}
+
+@media (max-width: 480px) {
+  section { padding: 60px 20px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+  <div class="ornament">❧</div>
+  <div class="small">The Wedding Of</div>
+  <h1>Aulia<br>&<br>Zhafarina</h1>
+  <p>Sabtu, 13 Maret 2027</p>
+  <p>Kepada Yth.<br><strong id="guestName">Tamu Undangan</strong></p>
+  <button onclick="openInvitation()">Buka Undangan</button>
+</div>
+
+<div id="invitation">
+
+<section>
+  <div class="ornament">❧</div>
+  <div class="section-label">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+  <h2>Dengan Memohon Rahmat Allah SWT</h2>
+  <p>Kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam hari bahagia pernikahan kami.</p>
+  <div class="divider">✦</div>
+  <div class="names">
+    Aulia Rahman Faqih<br>
+    <small style="font-size:16px">&</small><br>
+    Zhafarina Salsabila
+  </div>
+  <p>Putra dari Bapak Udrayana<br>
+  & Putri dari Bapak Muhammad Mashun Khozini</p>
+</section>
+
+<section>
+  <div class="section-label">Save The Date</div>
+  <h2>Menuju Hari Bahagia</h2>
+  <div class="countdown">
+    <div class="time"><strong id="days">0</strong><span>Hari</span></div>
+    <div class="time"><strong id="hours">0</strong><span>Jam</span></div>
+    <div class="time"><strong id="minutes">0</strong><span>Menit</span></div>
+    <div class="time"><strong id="seconds">0</strong><span>Detik</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Wedding Celebration</div>
+  <h2>Rangkaian Acara</h2>
+  <div class="card">
+    <h3>Akad Nikah</h3>
+    <p>Sabtu, 13 Maret 2027</p>
+    <p>Waktu menyusul</p>
+  </div>
+  <div class="card">
+    <h3>Prosesi Adat Jawa</h3>
+    <p>Sabtu, 13 Maret 2027</p>
+    <p>Waktu menyusul</p>
+  </div>
+  <div class="card">
+    <h3>Resepsi</h3>
+    <p>Sabtu, 13 Maret 2027</p>
+    <p>Waktu menyusul</p>
+  </div>
+  <div class="card">
+    <h3>After Party</h3>
+    <p>Sabtu, 13 Maret 2027</p>
+    <p>Waktu menyusul</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Location</div>
+  <h2>Tempat Acara</h2>
+  <div class="card">
+    <h3>Hotel Bahtera</h3>
+    <p>Tretes, Jawa Timur</p>
+    <a class="map-button"
+       href="https://www.google.com/maps/search/?api=1&query=Hotel+Bahtera+Tretes+Jawa+Timur"
+       target="_blank">Petunjuk Lokasi</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Our Memories</div>
+  <h2>Cerita Kami</h2>
+  <p>Setiap perjalanan memiliki cerita. Ini adalah beberapa kenangan yang ingin kami bagikan bersama Anda.</p>
+  <div class="gallery">
+    <div class="photo">Foto 1</div>
+    <div class="photo">Foto 2</div>
+    <div class="photo">Foto 3</div>
+    <div class="photo">Foto 4</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Dress Code</div>
+  <h2>Sentuhan Warna</h2>
+  <p>Informasi dress code akan kami lengkapi di sini.</p>
+</section>
+
+<section>
+  <div class="section-label">RSVP</div>
+  <h2>Konfirmasi Kehadiran</h2>
+  <p>Fitur konfirmasi kehadiran akan segera hadir.</p>
+</section>
+
+<footer>
+  <div class="ornament">❧</div>
+  <h2>Aulia & Zhafarina</h2>
+  <p>Terima kasih atas doa dan restu yang diberikan.</p>
+  <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+</footer>
+
+</div>
+
+<audio id="weddingMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicControl" style="display:none"
+  onclick="toggleMusic()">♫</button>
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('invitation').style.display = 'block';
+  document.getElementById('musicControl').style.display = 'block';
+
+  const music = document.getElementById('weddingMusic');
+  music.play().catch(() => {
+    document.getElementById('musicControl').textContent = '♫';
+  });
+
+  window.scrollTo(0, 0);
+}
+
+let isMuted = false;
+
+function toggleMusic() {
+  const music = document.getElementById('weddingMusic');
+  isMuted = !isMuted;
+  music.muted = isMuted;
+  document.getElementById('musicControl').textContent =
+    isMuted ? '♪' : '♫';
+}
+
+function updateCountdown() {
+  const target = new Date('2027-03-13T00:00:00+07:00').getTime();
+  const now = Date.now();
+  const distance = target - now;
+
+  if (distance <= 0) return;
+
+  document.getElementById('days').textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById('hours').textContent =
+    Math.floor((distance % 86400000) / 3600000);
+  document.getElementById('minutes').textContent =
+    Math.floor((distance % 3600000) / 60000);
+  document.getElementById('seconds').textContent =
+    Math.floor((distance % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Nama tamu dari link, contoh: ?to=Bapak%20Andi
+const params = new URLSearchParams(window.location.search);
+const guest = params.get('to');
+if (guest) {
+  document.getElementById('guestName').textContent = guest;
+}
+</script>
+
+</body>
+</html>
