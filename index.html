@@ -133,6 +133,134 @@ footer{background:#e8e0d1;padding:55px 20px}
  h2{font-size:31px}
 }
 </style>
+ /* ===== RUSTIC FOLK PREMIUM UPGRADE ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(166,135,99,.13), transparent 35%),
+    radial-gradient(ellipse at 100% 100%, rgba(104,116,86,.15), transparent 38%),
+    #f5efe4;
+  background-attachment: fixed;
+}
+
+.cover {
+  background:
+    radial-gradient(ellipse at 5% 10%, rgba(104,116,86,.24), transparent 32%),
+    radial-gradient(ellipse at 95% 90%, rgba(164,95,73,.20), transparent 35%),
+    radial-gradient(ellipse at 90% 5%, rgba(185,154,96,.16), transparent 30%),
+    linear-gradient(135deg,#f8f1e6,#eee4d4);
+}
+
+.cover-inner {
+  border: 1px solid rgba(164,95,73,.35);
+  outline: 1px solid rgba(185,154,96,.35);
+  outline-offset: 8px;
+  padding: 35px 18px;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 400;
+  letter-spacing: -2px;
+  text-shadow: 1px 2px 0 rgba(164,95,73,.08);
+}
+
+.names {
+  font-family: 'Playfair Display',serif;
+  font-size: 34px;
+  color: #92533f;
+}
+
+.names .and {
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  margin: 8px;
+}
+
+h2 {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  letter-spacing: -.5px;
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+section:nth-of-type(even) {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(104,116,86,.10),transparent 35%),
+    rgba(255,250,242,.48);
+}
+
+section::before,
+section::after {
+  position: absolute;
+  color: #879071;
+  opacity: .19;
+  font-size: 75px;
+  font-family: serif;
+  pointer-events: none;
+}
+
+section::before {
+  content: "❧";
+  top: 10px;
+  left: -12px;
+  transform: rotate(-35deg);
+}
+
+section::after {
+  content: "❧";
+  bottom: 0;
+  right: -12px;
+  transform: rotate(145deg);
+}
+
+.soft-card {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.65),rgba(238,226,207,.75));
+  border: 1px solid #d8c8ad;
+  box-shadow: 0 12px 30px rgba(73,59,48,.08);
+}
+
+.verse {
+  background:
+    radial-gradient(ellipse at top right,rgba(185,154,96,.18),transparent 50%),
+    #e9e8d9;
+  border: 1px solid #d3d1b9;
+}
+
+.event-title {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+}
+
+.photo {
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.6),transparent 40%),
+    linear-gradient(135deg,#e9dfce,#d7c6ad);
+  border: 1px solid #cbb99d;
+  border-radius: 5px;
+}
+
+footer {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(164,95,73,.12),transparent 60%),
+    #e8e0d1;
+  border-top: 1px solid #d1bea0;
+}
+
+.primary {
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(164,95,73,.25);
+}
 </head>
 
 <body>
